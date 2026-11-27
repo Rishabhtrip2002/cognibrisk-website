@@ -1,0 +1,49 @@
+---
+title: "Security & Responsible Disclosure"
+description: "How we protect our website and client work, and how to report a security vulnerability to us responsibly."
+version: "1.0"
+updated: "2026-11-27"
+effective: "2026-11-27"
+order: 8
+---
+
+## How we protect this website
+
+- HTTPS everywhere with **HSTS**, a strict **Content Security Policy**, and headers that prevent clickjacking, MIME-sniffing and unnecessary browser permissions.
+- Form submissions and uploaded resumes are **encrypted at rest** (AES-256-GCM); keys are kept separate from data.
+- Server-side validation of every input, rate limiting, honeypots and **Cloudflare Turnstile** to stop abuse.
+- Uploaded files are checked by type, size and file signature, and can be virus-scanned before storage.
+- Secrets are never shipped to browsers; personal data is never written to logs.
+- Third-party scripts load only after consent, from an allow-listed set of origins.
+- Automatic deletion of personal data when retention periods expire.
+
+## How we build client software
+
+Security is part of our delivery process: threat modelling during architecture, dependency and secret scanning in CI, code review on every change, OWASP Top 10 testing before release, least-privilege cloud access and documented incident response. [PLACEHOLDER: add certifications, e.g. ISO/IEC 27001, if held]
+
+## Reporting a vulnerability
+
+If you believe you've found a security vulnerability in **cognibrisk.com** or a Cognibrisk-operated system, please email **[security@cognibrisk.com](mailto:security@cognibrisk.com)** [PLACEHOLDER: confirm mailbox] with:
+
+- a description of the issue and its potential impact;
+- steps to reproduce (URLs, payloads, screenshots);
+- your name or handle if you'd like credit.
+
+Our machine-readable contact is published at [/.well-known/security.txt](/.well-known/security.txt).
+
+## Our promise to researchers
+
+If you act in good faith and follow this policy, we will:
+
+- acknowledge your report within **[PLACEHOLDER: 3] working days**;
+- keep you informed as we investigate and fix the issue;
+- not pursue legal action for research conducted within these rules;
+- credit you publicly once fixed, if you'd like.
+
+## Rules of engagement
+
+Please **do not**: access, modify or delete data that isn't yours; run denial-of-service or high-volume automated scans; use social engineering, phishing or physical attacks; test third-party services we use (report those to the vendor); or publicly disclose an issue before we've had a reasonable time to fix it (we suggest 90 days).
+
+Out of scope: missing best-practice headers without demonstrated impact, self-XSS, clickjacking on pages without sensitive actions, rate-limit reports on non-sensitive endpoints, and vulnerabilities in outdated browsers.
+
+We don't currently run a paid bug-bounty programme.

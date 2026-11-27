@@ -1,0 +1,59 @@
+---
+title: "DPDP Act 2023: a compliance checklist for apps & websites"
+excerpt: "Consent notices, data retention, breach reporting and grievance officers: what product teams must build in now."
+category: "Compliance"
+date: "2026-10-09"
+author: "[PLACEHOLDER: Author name]"
+authorRole: "[PLACEHOLDER: Engineering Lead, Cognibrisk]"
+---
+
+India's **Digital Personal Data Protection Act, 2023** and the **DPDP Rules, 2025** change how every app and website that handles personal data must be designed. The good news: most requirements map to clear product features. Here's a practical checklist for product and engineering teams.
+
+<Callout>
+  This is a practical engineering checklist, not legal advice. Obligations phase in over time.
+  Confirm the timelines and your specific obligations with qualified counsel.
+</Callout>
+
+## 1. Consent that is actually informed
+
+- Show a **standalone, plain-language notice** at the point of collection: what data, for what specific purpose, and how to withdraw consent or complain.
+- Use **unticked** checkboxes. Bundled or pre-ticked consent is not valid consent.
+- Keep **separate consents** for separate purposes (e.g. responding to an enquiry vs. marketing emails).
+- Make **withdrawal as easy as giving consent**: one click in settings, or one link in every email.
+
+## 2. Data minimisation
+
+Collect only what the purpose needs. If you don't need a date of birth to answer an enquiry, don't ask for it. Fewer fields also means higher form conversion.
+
+## 3. Children's data
+
+Processing the data of anyone **under 18** requires **verifiable parental consent**, and tracking or targeted advertising directed at children is restricted. If your product isn't meant for children, say so and ask users to confirm they're adults.
+
+## 4. Security safeguards
+
+- Encryption in transit (HTTPS/HSTS) and at rest.
+- Role-based access with least privilege, plus access logs.
+- Regular backups and tested restoration.
+- Vendor (data processor) contracts with security obligations.
+
+## 5. Breach response
+
+Have a written incident plan. The Rules require notifying the **Data Protection Board** and affected users of a personal-data breach, with set timelines for detailed reports. Know who decides, who drafts, and who sends.
+
+## 6. Retention & deletion
+
+Delete personal data once the purpose is served or consent is withdrawn, unless law requires you to keep it. Build an automated **retention job** with configurable periods per data type, and log what was deleted and when.
+
+## 7. User rights & grievances
+
+Users can request **access, correction, completion and erasure**, and can **nominate** someone to exercise their rights. Publish a grievance contact, give users a simple request form, and respond within the prescribed timeframe.
+
+## 8. Cookies & tracking
+
+Analytics and marketing scripts should load **only after consent**, with a cookie banner that offers **Accept All and Reject All with equal prominence**, plus granular choices. Keep a record of consent and re-ask when your policy changes.
+
+## A build-in-from-day-one approach
+
+Retro-fitting compliance is expensive. Treat consent, retention and rights requests as product features with owners, tests and dashboards. That's how we build every product at Cognibrisk.
+
+Need a DPDP readiness review of your app or website? [Talk to us](/contact).

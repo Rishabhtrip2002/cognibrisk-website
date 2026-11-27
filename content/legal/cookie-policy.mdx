@@ -1,0 +1,39 @@
+---
+title: "Cookie Policy"
+description: "Every cookie and similar technology used on cognibrisk.com, why we use it, how long it lasts, and how to control it."
+version: "1.0"
+updated: "2026-11-27"
+effective: "2026-11-27"
+order: 2
+---
+
+<Callout>
+  [PLACEHOLDER: Re-audit the cookies actually set in production (browser dev tools → Application →
+  Cookies) and update lib/cookies.ts before launch. The table below is generated from that file.]
+</Callout>
+
+## What cookies are
+
+Cookies are small text files a website stores on your device. "Similar technologies" include local/session storage and scripts that read device information. We use them only where necessary, or where you have given consent.
+
+## Our approach
+
+- **Only strictly necessary cookies are used by default.** Nothing optional loads before you choose.
+- **Accept All and Reject All are equally easy**, and you can customise each category.
+- We use **Google Consent Mode v2** with every signal set to _denied_ until you opt in, and we do not even load Google Analytics or Microsoft Clarity until you allow analytics.
+- Maps and booking tools are replaced by a placeholder until you allow functional cookies.
+- Your choice, its date and the policy version are stored in the `cb_consent` cookie, and an anonymous record is kept to demonstrate consent. We ask again after **12 months** or when this policy changes.
+
+## Cookies we use
+
+<CookieTable />
+
+## How to change or withdraw consent
+
+Open <CookieSettingsButton /> (also linked in every page footer) at any time. Withdrawing consent is as easy as giving it: switch a category off and save, or press **Reject all**. When you withdraw analytics consent we update Google Consent Mode to _denied_ and delete the analytics cookies set on our domain. Third-party cookies set on other domains (e.g. google.com) can be removed in your browser settings.
+
+You can also block or delete cookies in your browser. Blocking strictly necessary cookies may stop some parts of the site from working (for example, we won't remember your consent choice).
+
+## Contact
+
+Questions about cookies? Email [grievance@cognibrisk.com](mailto:grievance@cognibrisk.com) or see our [Privacy Policy](/legal/privacy-policy).
