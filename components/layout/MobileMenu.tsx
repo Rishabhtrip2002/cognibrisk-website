@@ -129,9 +129,18 @@ export function MobileMenu() {
                     >
                       <Mail className="size-4 text-burgundy" aria-hidden="true" /> {site.email}
                     </a>
-                    <a href={site.phoneHref} className="flex min-h-11 items-center gap-2 text-ink">
-                      <Phone className="size-4 text-burgundy" aria-hidden="true" /> {site.phone}
-                    </a>
+                    <div className="flex flex-col gap-1.5">
+                      {site.phones.map((p) => (
+                        <a
+                          key={p.href}
+                          href={p.href}
+                          className="flex min-h-9 items-center gap-2 text-ink"
+                        >
+                          <Phone className="size-4 shrink-0 text-burgundy" aria-hidden="true" />
+                          {p.label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </motion.div>

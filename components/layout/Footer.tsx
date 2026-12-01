@@ -125,13 +125,18 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={site.phoneHref}
-                  className="flex min-h-9 items-center gap-2 hover:text-white"
-                >
-                  <Phone className="size-4 text-orange" aria-hidden="true" />
-                  {site.phone}
-                </a>
+                <div className="flex flex-col gap-2">
+                  {site.phones.map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      className="flex min-h-7 items-center gap-2 hover:text-white"
+                    >
+                      <Phone className="size-4 shrink-0 text-orange" aria-hidden="true" />
+                      {p.label}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="flex gap-2">
                 <MapPin className="mt-1 size-4 shrink-0 text-orange" aria-hidden="true" />

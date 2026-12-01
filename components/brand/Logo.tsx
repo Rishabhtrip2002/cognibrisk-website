@@ -1,4 +1,4 @@
-import { useId } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type LogoMarkProps = {
@@ -9,55 +9,43 @@ type LogoMarkProps = {
   drawable?: boolean;
 };
 
-/** The "C" of Cognibrisk drawn as a neural arc with a small node network inside. */
+/** The stylized golden "C" of Cognibrisk with Didone curvature */
 export function LogoMark({ className, tone = "default", drawable = false }: LogoMarkProps) {
-  const id = useId().replace(/:/g, "");
-  const stroke = tone === "light" ? "#FFFFFF" : `url(#cg-${id})`;
-  const node = tone === "light" ? "#FFFFFF" : "#7A1F3D";
+  const isLight = tone === "light";
+  const stroke = "#FFBD59";
   const pl = drawable ? { pathLength: 1 } : {};
 
   return (
-    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className={cn("shrink-0", className)}>
-      <defs>
-        <linearGradient
-          id={`cg-${id}`}
-          x1="4"
-          y1="4"
-          x2="36"
-          y2="36"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#7A1F3D" />
-          <stop offset="0.65" stopColor="#B8441A" />
-          <stop offset="1" stopColor="#F26B3A" />
-        </linearGradient>
-      </defs>
-      {/* outer arc — the "C" */}
+    <svg viewBox="0 0 44 48" fill="none" aria-hidden="true" className={cn("shrink-0", className)}>
+      {/* Top arc of C */}
       <path
         data-draw
         {...pl}
-        d="M29.64 8.51 A15 15 0 1 0 29.64 31.49"
+        d="M 36 9 C 26 3 14 5 9 14 C 7 18 7 21 7 21"
         stroke={stroke}
-        strokeWidth="3.2"
+        strokeWidth="3.6"
         strokeLinecap="round"
       />
-      {/* synapses */}
+      {/* Bottom arc of C */}
       <path
         data-draw
         {...pl}
-        d="M13.5 20 L20.5 13.5 L27 20 L20.5 26.5 Z M20.5 13.5 V26.5"
-        stroke={node}
-        strokeOpacity={tone === "light" ? 0.7 : 0.55}
-        strokeWidth="1.4"
-        strokeLinejoin="round"
+        d="M 7 27 C 7 27 7 30 9 34 C 14 43 26 45 36 39"
+        stroke={stroke}
+        strokeWidth="3.6"
+        strokeLinecap="round"
       />
-      {/* neurons */}
-      <circle cx="13.5" cy="20" r="2.4" fill={node} />
-      <circle cx="20.5" cy="13.5" r="2" fill={node} />
-      <circle cx="20.5" cy="26.5" r="2" fill={node} />
-      <circle cx="27" cy="20" r="2.6" fill="#F26B3A" />
-      <circle cx="29.64" cy="8.51" r="1.9" fill={tone === "light" ? "#FFFFFF" : "#7A1F3D"} />
-      <circle cx="29.64" cy="31.49" r="1.9" fill="#F26B3A" />
+      {/* Mid horizontal center accent line */}
+      <line
+        x1="2"
+        y1="24"
+        x2="42"
+        y2="24"
+        stroke={isLight ? "#FFFFFF" : "#471A29"}
+        strokeWidth="1.2"
+        strokeDasharray="2 3"
+        opacity="0.45"
+      />
     </svg>
   );
 }
@@ -69,30 +57,28 @@ type LogoProps = {
 };
 
 export function Logo({ className, tone = "default", withTagline = false }: LogoProps) {
+  const isLight = tone === "light";
+
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark tone={tone} className="size-9" />
-      <span className="flex flex-col leading-none">
+      <Image
+        src={isLight ? "/brand/cognibrisk-logo-light.png" : "/brand/cognibrisk-logo-clean.png"}
+        alt="Cognibrisk Technologies"
+        width={166}
+        height={108}
+        priority
+        className="h-11 w-auto object-contain sm:h-12"
+      />
+      {withTagline && (
         <span
           className={cn(
-            "font-display text-[1.35rem] font-semibold tracking-[-0.02em]",
-            tone === "light" ? "text-white" : "text-ink",
+            "hidden border-l pl-2 text-[0.625rem] font-semibold tracking-[0.22em] uppercase sm:inline-block",
+            isLight ? "border-white/20 text-mauve" : "border-ink/15 text-slate",
           )}
         >
-          Cogni<span className={tone === "light" ? "text-[#FFB08A]" : "text-burgundy"}>brisk</span>
+          Technologies
         </span>
-        {withTagline && " "}
-        {withTagline && (
-          <span
-            className={cn(
-              "mt-1 text-[0.625rem] font-medium tracking-[0.22em] uppercase",
-              tone === "light" ? "text-mauve" : "text-slate",
-            )}
-          >
-            Technologies
-          </span>
-        )}
-      </span>
+      )}
     </span>
   );
 }

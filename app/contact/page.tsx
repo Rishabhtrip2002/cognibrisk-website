@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const calLink = process.env.NEXT_PUBLIC_CAL_LINK ?? "cognibrisk/30min";
-const mapQuery = encodeURIComponent("[PLACEHOLDER: office address]");
+const mapQuery = encodeURIComponent(site.legal.registeredOffice);
 const waText = encodeURIComponent("Hi Cognibrisk! I'd like to discuss a project.");
 
 export default function ContactPage() {
@@ -79,31 +79,62 @@ export default function ContactPage() {
             </span>
           </a>
           <ul className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line">
-            {[
-              { Icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-              { Icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
-              { Icon: Clock, label: "Hours", value: "Mon–Sat, 10:00–19:00 IST" },
-              { Icon: MapPin, label: "Office", value: site.legal.registeredOffice },
-            ].map(({ Icon, label, value, href }) => (
-              <li key={label} className="flex gap-4 bg-ivory p-5">
-                <span
-                  className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-burgundy"
-                  aria-hidden="true"
-                >
-                  <Icon className="size-[18px]" />
-                </span>
-                <span>
-                  <span className="block text-xs text-slate">{label}</span>
-                  {href ? (
-                    <a href={href} className="link-underline font-medium">
-                      {value}
+            <li className="flex gap-4 bg-ivory p-5">
+              <span
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-burgundy"
+                aria-hidden="true"
+              >
+                <Mail className="size-[18px]" />
+              </span>
+              <span>
+                <span className="block text-xs text-slate">Email</span>
+                <a href={`mailto:${site.email}`} className="link-underline font-medium">
+                  {site.email}
+                </a>
+              </span>
+            </li>
+            <li className="flex gap-4 bg-ivory p-5">
+              <span
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-burgundy"
+                aria-hidden="true"
+              >
+                <Phone className="size-[18px]" />
+              </span>
+              <span>
+                <span className="block text-xs text-slate">Phone Numbers</span>
+                <span className="mt-0.5 flex flex-col gap-1">
+                  {site.phones.map((p) => (
+                    <a key={p.href} href={p.href} className="link-underline font-medium">
+                      {p.label}
                     </a>
-                  ) : (
-                    <span className="font-medium">{value}</span>
-                  )}
+                  ))}
                 </span>
-              </li>
-            ))}
+              </span>
+            </li>
+            <li className="flex gap-4 bg-ivory p-5">
+              <span
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-burgundy"
+                aria-hidden="true"
+              >
+                <Clock className="size-[18px]" />
+              </span>
+              <span>
+                <span className="block text-xs text-slate">Hours</span>
+                <span className="font-medium">Mon–Sat, 10:00–19:00 IST</span>
+              </span>
+            </li>
+            <li className="flex gap-4 bg-ivory p-5">
+              <span
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-burgundy"
+                aria-hidden="true"
+              >
+                <MapPin className="size-[18px]" />
+              </span>
+              <span>
+                <span className="block text-xs text-slate">Head Office</span>
+                <span className="leading-relaxed font-medium">{site.legal.registeredOffice}</span>
+              </span>
+            </li>
           </ul>
           <ConsentGate
             category="functional"
